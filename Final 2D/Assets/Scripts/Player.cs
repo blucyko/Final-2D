@@ -24,34 +24,38 @@ public class Player : MonoBehaviour
         // Set animation parameters 
     private void Update()
     {
-        // Jump
-        if (Input.GetKey(KeyCode.W))
+        // Detect input to move player left/right
+        _rigidbody.linearVelocity = new Vector2(Input.GetAxis("Horizontal") * _speed, _rigidbody.linearVelocity.y);
+
+        // Detect input to jump 
+        if (Input.GetAxis("Vertical") > 0 && _isGrounded)
         {
-            if (_isGrounded)
-            {
-                _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jump);
-                _isGrounded = false;
-            }
+            _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jump);
+            _isGrounded = false;
         }
-        // Move left
-        else if (Input.GetKey(KeyCode.A))
+
+        // Change character facing
+        if (Input.GetAxis("Horizontal") < 0 && !_facingLeft)
         {
-            _rigidbody.linearVelocity = new Vector2(-_speed, _rigidbody.linearVelocity.y);
             _spriteRenderer.flipX = true;
             _facingLeft = true;
         }
-        // Move right
-        else if (Input.GetKey(KeyCode.D))
+        else if (Input.GetAxis("Horizontal") > 0 && _facingLeft)
         {
-            _rigidbody.linearVelocity = new Vector2(_speed, _rigidbody.linearVelocity.y);
             _spriteRenderer.flipX = false;
             _facingLeft = false;
         }
-        // Kick
-        else if (Input.GetKey(KeyCode.Space))
+
+        // Kick if the player presses space
+        if (Input.GetKeyDown(KeyCode.Space))
         {
+            Debug.Log("Pressed Space");
             Kick();
         }
+
+        // Set animation state parameters
+        _animator.SetBool("walking", _rigidbody.linearVelocity.x != 0.0f);
+        _animator.SetBool("inAir", _rigidbody.linearVelocity.y != 0.0f);
     }
     // ------------------------------------------------------------------------
     private void Kick()
