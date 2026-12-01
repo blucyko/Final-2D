@@ -28,7 +28,7 @@ public class Player : MonoBehaviour
         _rigidbody.linearVelocity = new Vector2(Input.GetAxis("Horizontal") * _speed, _rigidbody.linearVelocity.y);
 
         // Detect input to jump 
-        if (Input.GetAxis("Vertical") > 0 && _isGrounded)
+        if ((Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) && _isGrounded)
         {
             _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jump);
             _isGrounded = false;
