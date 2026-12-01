@@ -625,7 +625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KickAttack
   _lifetime: 0.1
-  _kickAmount: {x: 5, y: 2, z: 0}
+  _kickAmount: {x: 10, y: 10, z: 0}
   _timer: 0
 --- !u!58 &195340192
 CircleCollider2D:
@@ -837,7 +837,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KickAttack
   _lifetime: 0.1
-  _kickAmount: {x: -5, y: 2, z: 0}
+  _kickAmount: {x: -10, y: 10, z: 0}
   _timer: 0
 --- !u!58 &293984135
 CircleCollider2D:
