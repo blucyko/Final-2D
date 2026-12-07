@@ -20,8 +20,8 @@ public class GameOverUI : MonoBehaviour
 
         // Update the points text with the final scores.
         _commonPoints.text = "Common: " + commonPoints;
-        _uncommonPoints.text = "Uncommon: " + uncommonPoints;
-        _rarePoints.text = "Rare: " + rarePoints;
+        _uncommonPoints.text = "Uncommon: " + (uncommonPoints * 2);
+        _rarePoints.text = "Rare: " + (rarePoints * 3);
         _finalPoints.text = _itemString + finalPoints;
     }
 

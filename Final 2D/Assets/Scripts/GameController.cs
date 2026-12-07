@@ -76,7 +76,7 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
 
         // Calculate the player's total points.
-        int finalPoints = _commonPoints + _uncommonPoints + _rarePoints;
+        int finalPoints = _commonPoints + (_uncommonPoints * 2) + (_rarePoints * 3);
         // Tell the GameOverUI.
         _gameOverUI.Activate(_commonPoints, _uncommonPoints, _rarePoints, finalPoints);
     }
@@ -105,12 +105,12 @@ public class GameController : MonoBehaviour
                 break;
 
             case Rarity.Uncommon:
-                _uncommonPoints += 2;
+                _uncommonPoints ++;
                 Debug.Log("Current Uncommon Points: " + _uncommonPoints);
                 break;
 
             case Rarity.Rare:
-                _rarePoints += 3;
+                _rarePoints ++;
                 Debug.Log("Current Rare Points:" + _rarePoints);
                 break;
         }
